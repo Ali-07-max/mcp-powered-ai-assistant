@@ -1,0 +1,31 @@
+[project]
+name = "enterprise-mcp-assistant"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.168.0",
+    "google-api-python-client>=2.204.1",
+    "google-auth>=2.63.5",
+    "google-genai>=3.4.0,<4",
+    "mcp>=2,<3",
+    "openai>=3.68.0",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic-settings>=2.16.4",
+    "slack-sdk>=3.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[project.scripts]
+enterprise-mcp-assistant = "enterprise_mcp_assistant:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
